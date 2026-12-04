@@ -8,7 +8,7 @@
 
 言語を指定せずに Ratatui 0.30 でコードを色分けできます。この非公式移植は [gpu-lexer](https://github.com/vercel-labs/gpu-lexer) の学習済みモデルを `wgpu` で実行し、`Paragraph` に渡せる `Text` を返します。ウィンドウは不要です。
 
-![ターミナルで Rust コードを表示するデモ](images/demo.svg)
+![GitHub Dark 配色で Rust コードを表示するデモ](images/cover.jpg)
 
 ## 使い方
 

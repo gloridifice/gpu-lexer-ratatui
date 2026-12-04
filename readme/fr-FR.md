@@ -8,7 +8,7 @@
 
 Colorez du code dans Ratatui 0.30 sans en préciser le langage. Ce portage non officiel exécute le modèle neuronal [gpu-lexer](https://github.com/vercel-labs/gpu-lexer) avec `wgpu`, sans fenêtre, et renvoie un `Text` utilisable dans un `Paragraph`.
 
-![Extrait de code Rust dans la démo](images/demo.svg)
+![Démo Rust avec les couleurs de GitHub Dark](images/cover.jpg)
 
 ## Prise en main
 

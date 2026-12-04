@@ -8,7 +8,7 @@ English | [简体中文](readme/zh-CN.md) | [日本語](readme/ja-JP.md) | [Fran
 
 Highlight source code in Ratatui 0.30 without a language hint. This unofficial native port runs the [gpu-lexer](https://github.com/vercel-labs/gpu-lexer) neural model on a headless `wgpu` compute adapter and returns `Text` you can pass to `Paragraph`.
 
-![Interactive demo showing a Rust snippet](readme/images/demo.svg)
+![Interactive Rust demo in GitHub Dark colors](readme/images/cover.jpg)
 
 ## Quick start
 

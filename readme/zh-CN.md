@@ -8,7 +8,7 @@
 
 给 Ratatui 0.30 的代码片段着色，不必先知道语言。这个非官方 Rust 移植通过 `wgpu` 在无窗口模式下运行 [gpu-lexer](https://github.com/vercel-labs/gpu-lexer) 神经网络，返回的 `Text` 可以直接传给 `Paragraph`。
 
-![终端 Demo 中的 Rust 示例](images/demo.svg)
+![使用 GitHub Dark 配色的 Rust 终端示例](images/cover.jpg)
 
 ## 快速上手
 

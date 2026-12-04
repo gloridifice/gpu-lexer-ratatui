@@ -1,0 +1,13 @@
+# Map the demo's terminal palette to GitHub Dark Default for the README capture.
+# The library and the user's terminal configuration are not modified.
+[profiles.cover.colors]
+background = "#0b0b0b"
+foreground = "#e6edf3"
+bright_black = "#8b949e" # comments
+magenta = "#ff7b72"      # keywords
+green = "#a5d6ff"        # strings
+blue = "#d2a8ff"         # functions
+yellow = "#79c0ff"       # numbers
+bright_yellow = "#79c0ff" # constants
+cyan = "#ffa657"         # types
+bright_cyan = "#ff7b72"  # operators
