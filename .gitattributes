@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.f32le binary
+# Mixed LF/CRLF is part of the upstream parity fixture.
+tests/fixtures/source.txt -text whitespace=cr-at-eol
