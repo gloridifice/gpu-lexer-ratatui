@@ -1,0 +1,29 @@
+diff --git a/model/model.wgsl b/model/model.wgsl
+index d34e806..b6520e1 100644
+--- a/model/model.wgsl
++++ b/model/model.wgsl
+@@ -547,15 +547,21 @@ fn tree_down_classify(@builtin(workgroup_id) group: vec3<u32>, @builtin(local_in
+           let parent_cross = local_tree[(parent_base + parent_index) * 32u + partner];
+           let left_cross = local_tree[(child_base + child) * 32u + partner];
+           let right_cross = local_tree[(child_base + child + 1u) * 32u + partner];
+-          local_tree[(child_base + child) * 32u + tree_channel] = descend_state(
++          classifier_projected[child * 32u + tree_channel] = descend_state(
+             parent, left, right, parent_cross, left_cross, right_cross, tree_channel, depth, false);
+-          local_tree[(child_base + child + 1u) * 32u + tree_channel] = descend_state(
++          classifier_projected[(child + 1u) * 32u + tree_channel] = descend_state(
+             parent, right, left, parent_cross, right_cross, left_cross, tree_channel, depth, true);
+         } else {
+-          local_tree[(child_base + child) * 32u + tree_channel] = parent;
++          classifier_projected[child * 32u + tree_channel] = parent;
+         }
+       }
+     }
++    // Partner lanes still read the old child states. Stage one level (at most
++    // 32 * 32 floats) in the classifier's idle scratch, then commit together.
++    workgroupBarrier();
++    for (var i = local.x; i < child_valid * 32u; i += 64u) {
++      local_tree[child_base * 32u + i] = classifier_projected[i];
++    }
+     workgroupBarrier();
+     width *= 2u;
+     depth = select(0u, depth - 1u, depth > 0u);

@@ -2,7 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const revision = '1c9faae8bae7ea8a45835cf6409d2160e78fcf64';
 const checkout = resolve(process.argv[2] ?? '.');
@@ -21,6 +21,10 @@ const bytes = Buffer.alloc(weights.length * 4);
 weights.forEach((value, i) => bytes.writeFloatLE(value, i * 4));
 writeFileSync(new URL('weights.f32le', out), bytes);
 writeFileSync(new URL('model.wgsl', out), createTreeShader(promotedModel).replaceAll('\r\n', '\n').trim() + '\n');
+// Keep the native portability fix reproducible when refreshing the embedded shader.
+execFileSync('git', ['apply', '--no-index', 'tools/portable-descent.patch'], {
+  cwd: fileURLToPath(new URL('../', import.meta.url)),
+});
 for (const file of ['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
   copyFileSync(resolve(checkout, file), new URL(file, out));
 }
